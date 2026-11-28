@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="${language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title} · ${brand}</title>
+  <meta name="description" content="${summary}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="${brand}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${summary}">
+  <meta property="og:url" content="${public_dir}/${code}.html">
+  <meta property="og:image" content="${public_dir}/${code}.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/essays.css">
+  <script src="../../assets/js/theme.js"></script>
+${alternates}
+  <script src="../../assets/js/blog-language.js" defer></script>
+  <script src="../../assets/js/essay-player.js" defer></script>
+</head>
+<body>
+${header}
+  <main>
+    <article>
+      <a class="backlink" href="${home_url}">← ${column}</a>
+      <h1>${title}</h1>
+      <figure>
+        <a class="player" href="https://www.youtube.com/watch?v=${video}" data-video="${video}" aria-label="${play} · ${title}">
+          <img src="${code}.jpg" alt="" width="1280" height="720">
+          <span class="play-label">${play}</span>
+        </a>
+        <figcaption>
+          <a href="https://www.youtube.com/@Field-ward" rel="noreferrer">${brand}</a>
+          <a href="https://www.youtube.com/watch?v=${video}" rel="noreferrer">${watch} ↗</a>
+        </figcaption>
+      </figure>
+      <div class="prose">
+${body}
+      </div>
+    </article>
+  </main>
+</body>
+</html>

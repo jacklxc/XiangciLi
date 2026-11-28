@@ -1,0 +1,22 @@
+main { width: min(100% - 2rem, 48rem); margin: 3rem auto 5rem; }
+.backlink, figcaption { font-size: .9rem; }
+h1, .prose { font-family: var(--serif); }
+:lang(ja) :is(.brand, h1, .prose) { font-family: Georgia, "Noto Serif CJK JP", "Yu Mincho", serif; }
+h1 { font-size: clamp(2rem, 5vw, 3.65rem); line-height: 1.15; font-weight: 550; text-wrap: balance; margin: 1rem 0 1.6rem; }
+figure { margin: 0 0 2.5rem; }
+.player { display: block; position: relative; width: 100%; aspect-ratio: 16/9; background: #171918; border: 0; }
+.player img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.play-label { position: absolute; bottom: 6%; left: 4%; color: white; background: #17241f; border: 1px solid #fff9; border-radius: 2rem; padding: .5rem 1rem; font-weight: 600; font-size: .95rem; }
+.play-label::before { content: "▶"; margin-right: .5rem; }
+.player:hover .play-label { background: #245b43; }
+figcaption { display: flex; justify-content: space-between; margin-top: .65rem; }
+.prose { font-size: 1.18rem; line-height: 1.8; max-width: 65ch; margin-inline: auto; overflow-wrap: break-word; }
+.prose p { margin: 0 0 1.25em; }
+.prose blockquote { color: var(--muted); font-family: system-ui, sans-serif; border-top: 1px solid var(--rule); margin: 2rem 0 0; padding-top: 1.25rem; font-size: .92rem; }
+.essay-index-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.essay-index-header h1 { font-size: clamp(2.8rem, 8vw, 5rem); }
+.essay-entry { display: grid; gap: 1.5rem; align-items: start; padding-block: 1.5rem; border-block: 1px solid var(--rule); }
+.essay-entry img { display: block; width: 100%; height: auto; }
+.essay-entry h2 { margin: 0; font: 550 1.6rem/1.25 var(--serif); }
+.essay-entry p { color: var(--muted); line-height: 1.65; }
+@media (min-width: 42rem) { .essay-entry { grid-template-columns: 2fr 3fr; } }
