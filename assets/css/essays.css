@@ -19,4 +19,6 @@ figcaption { display: flex; justify-content: space-between; margin-top: .65rem; 
 .essay-entry img { display: block; width: 100%; height: auto; }
 .essay-entry h2 { margin: 0; font: 550 1.6rem/1.25 var(--serif); }
 .essay-entry p { color: var(--muted); line-height: 1.65; }
+.essay-entry .entry-date { font-size: .9rem; margin: .35rem 0 .5rem; }
+.essay-date { color: var(--muted); font-size: .95rem; margin: -.8rem 0 1.4rem; }
 @media (min-width: 42rem) { .essay-entry { grid-template-columns: 2fr 3fr; } }

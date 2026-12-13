@@ -1,6 +1,7 @@
 """Run python3 _essays/build.py after editing the Markdown editions (requires Markdown)."""
 import json
 from dataclasses import dataclass
+from datetime import date
 from html import escape
 from pathlib import Path
 from string import Template
@@ -40,6 +41,15 @@ LOCALES = {
     ),
 }
 INDEX_FILES = {"zh": "zh.html", "ja": "ja.html", "en": "index.html"}
+MONTHS_EN = ["January", "February", "March", "April", "May", "June",
+             "July", "August", "September", "October", "November", "December"]
+
+
+def date_label(iso: str, code: str) -> str:
+    d = date.fromisoformat(iso)
+    if code == "en":
+        return f"{MONTHS_EN[d.month - 1]} {d.day}, {d.year}"
+    return f"{d.year}年{d.month}月{d.day}日"
 
 
 def template(name):
@@ -85,18 +95,23 @@ def build():
                 raise ValueError(f"{code}.md needs a title on its first line")
             title = escape(heading[2:])
             summary = escape(edition["summary"])
+            date_iso = edition.get("date", "")
+            published = date.fromisoformat(date_iso)  # raises if missing/invalid
+            label = date_label(date_iso, code)
             home_url = f"../{INDEX_FILES[code]}"
             page = article_template.substitute(
                 language=locale.language, code=code, title=title, summary=summary, brand=locale.brand,
                 column=locale.column, play=locale.play, watch=locale.watch, video=edition["video"],
+                date_iso=date_iso, date_label=label,
                 public_dir=f"{PUBLIC_BLOG_URL}/{slug}",
                 alternates=article_links, header=blog_header(code, home_url, editions),
                 home_url=home_url, body=markdown.markdown(body),
             )
             (article_dir / f"{code}.html").write_text(page, encoding="utf-8")
-            entries[code].append(entry_template.substitute(
+            entries[code].append((published, slug, entry_template.substitute(
                 slug=slug, code=code, title=title, summary=summary,
-            ).rstrip())
+                date_iso=date_iso, date_label=label,
+            ).rstrip()))
 
     index_template = template("index")
     index_links = alternate_links(INDEX_FILES)
@@ -104,7 +119,7 @@ def build():
         page = index_template.substitute(
             language=locale.language, brand=locale.brand, description=locale.description,
             alternates=index_links, header=blog_header(code, INDEX_FILES[code], LOCALES),
-            entries="\n".join(entries[code]),
+            entries="\n".join(html for _, _, html in sorted(entries[code], key=lambda e: (e[0], e[1]), reverse=True)),
         )
         (DEST / INDEX_FILES[code]).write_text(page, encoding="utf-8")
 
