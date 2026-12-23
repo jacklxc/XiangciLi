@@ -36,8 +36,8 @@ LOCALES = {
         "向磁場では、中国語・日本語・英語でエッセイを掲載しています。各言語の動画もあります。",
     ),
     "en": Locale(
-        "en", "English", "XC Field", "Blog language", "Essays", "Play video", "Watch on YouTube",
-        "XC Field publishes essays in Chinese, Japanese, and English, with a video edition in each language.",
+        "en", "English", "Xiangci Field", "Blog language", "Essays", "Play video", "Watch on YouTube",
+        "Xiangci Field publishes essays in Chinese, Japanese, and English, with a video edition in each language.",
     ),
 }
 INDEX_FILES = {"zh": "zh.html", "ja": "ja.html", "en": "index.html"}
