@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Any Laptop Works: A Practical AI Workflow for Essay Videos · Xiangci Field</title>
+  <meta name="description" content="Making videos isn&#x27;t my edge—my thinking is. An open-source, reproducible late-2026 workflow tested on both a MacBook Air and a local GPU desktop, including 4 practical tricks to sync 6.4m Chinese, 8.4m English, and 10.3m Japanese onto one video.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Xiangci Field">
+  <meta property="og:title" content="Any Laptop Works: A Practical AI Workflow for Essay Videos">
+  <meta property="og:description" content="Making videos isn&#x27;t my edge—my thinking is. An open-source, reproducible late-2026 workflow tested on both a MacBook Air and a local GPU desktop, including 4 practical tricks to sync 6.4m Chinese, 8.4m English, and 10.3m Japanese onto one video.">
+  <meta property="og:url" content="https://jacklxc.github.io/XiangciLi/blog/any-laptop-works-ai-essay-workflow/en.html">
+  <meta property="og:image" content="https://jacklxc.github.io/XiangciLi/blog/any-laptop-works-ai-essay-workflow/en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/essays.css">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="ja" href="ja.html">
+  <script src="../../assets/js/blog-language.js" defer></script>
+  <script src="../../assets/js/essay-player.js" defer></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-61R23VLVD6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-61R23VLVD6');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-bar">
+      <a class="brand" href="../index.html">Xiangci Field</a>
+      <select id="blog-language" aria-label="Blog language" disabled>
+        <option value="zh-Hans" lang="zh-Hans">中文</option>
+        <option value="en" lang="en" selected>English</option>
+        <option value="ja" lang="ja">日本語</option>
+      </select>
+    </div>
+  </header>
+  <main>
+    <article>
+      <a class="backlink" href="../index.html">← Essays</a>
+      <h1>Any Laptop Works: A Practical AI Workflow for Essay Videos</h1>
+      <p class="essay-date"><time datetime="2026-12-27">December 27, 2026</time></p>
+      <figure>
+        <a class="player" href="https://www.youtube.com/watch?v=QyZmRA3MobI" data-video="QyZmRA3MobI" aria-label="Play video · Any Laptop Works: A Practical AI Workflow for Essay Videos">
+          <img src="en.jpg" alt="" width="1280" height="720">
+          <span class="play-label">Play video</span>
+        </a>
+        <figcaption>
+          <a href="https://www.youtube.com/@XC-field" rel="noreferrer">Xiangci Field</a>
+          <a href="https://www.youtube.com/watch?v=QyZmRA3MobI" rel="noreferrer">Watch on YouTube ↗</a>
+        </figcaption>
+      </figure>
+      <div class="prose">
+<p>It's the final days of 2026. Most AI video tutorials teach you to chase sci-fi shorts or fake cinema. Making videos isn't my edge—my thinking is. Video is just a tool to express ideas clearly.</p>
+<p>So instead of flexing hardware, let me lay out the abstract approach, like a paper. Whether you're on a laptop, pure cloud APIs, or a desktop GPU, you can copy it directly. Here's an honest stage report on my open-source <a href="https://github.com/jacklxc/EssayVideoStudio">EssayVideoStudio</a> pipeline.</p>
+<h2>The 4-Step Universal Approach</h2>
+<ol>
+<li><strong>Agent orchestration</strong> to sharpen ideas and draft aligned scripts.</li>
+<li><strong>Voice synthesis or cloning + ASR QC</strong> so no ending ever gets clipped.</li>
+<li><strong>Code-driven motion graphics</strong> (Remotion) for clean, readable pacing—CPU only.</li>
+<li><strong>Optional short accent clips</strong>, plus automatic subtitles and covers.</li>
+</ol>
+<p>To be transparent, Antigravity CLI (the <code>agy</code> agent) wrote and orchestrates my pipeline, with local Qwen assisting and Hermes as backup. Any coding agent works.</p>
+<h2>Any Computer Works</h2>
+<p>I've personally shipped full videos on both a <strong>MacBook Air</strong> and a <strong>desktop GPU</strong>. Smaller Qwen 3 TTS models run on a laptop, code charts only use CPU, and accent clips can come from an API.</p>
+<p>My desktop is just one local example. Worth noting: in 2025 that same card barely ran Gemma 3, and a 27B agent at 32k context stalled out. By late 2026, it runs Qwen 4 30B at roughly 200 tokens per second. Progress in models and APIs lowered the bar for everyone.</p>
+<h2>Audio Before Visuals</h2>
+<p>Two tips that hold for any model:</p>
+<ul>
+<li><strong>Skip Bluetooth earbuds like AirPods</strong> for reference recordings. Narrow bandwidth adds a muffled phone tone—record lossless on iPhone Voice Memos.</li>
+<li><strong>Skip tongue twisters.</strong> Five to seven seconds of expressive casual speech, split into Hook and Explain profiles, lifted my measured Chinese pitch range from <strong>58.2 Hz to 100.7 Hz (+73%)</strong>.</li>
+</ul>
+<h2>6.4 Min in Chinese, 10.3 in Japanese: 4 Sync Tricks</h2>
+<p>I use Chinese, English, and Japanese simply because I speak them. My first two episodes shipped separately. On the exact same 15-scene essay at natural pace, Chinese took <strong>6.4 minutes</strong>, English <strong>8.4</strong>, and Japanese <strong>10.3</strong>—nearly a 60% spread in information density.</p>
+<p>Four tricks finally made merging click:</p>
+<ol>
+<li><strong>Align per scene slot</strong> so tiny drifts never snowball.</li>
+<li><strong>Trim → atempo (≤1.5×) → spread pauses</strong> anchored on your native language at 1× speed, avoiding dead air at the end of scenes.</li>
+<li><strong>Share one minimal visual track</strong> with labels under four words, pushing full sentences to separate subtitle files.</li>
+<li><strong>Pad and trim every audio track to under 0.1s difference.</strong> Upload one master video, then attach the other languages as separate dub tracks and captions.</li>
+</ol>
+<h2>Instrumental BGM &amp; Optional Accent Clips</h2>
+<p>For <strong>music</strong>, one iron rule: strictly instrumental. Some open models (like YuE2) hum vocals even with blank lyrics, clashing with narration. I use a long instrumental track (<code>ACE-Music-V1-Flash</code>, 84 BPM, 6.8 min) with sidechain ducking (<code>-15 dB</code> under speech, <code>-14 LUFS</code> master)—or grab royalty-free tracks or a music API.</p>
+<p><strong>Generated video clips</strong> are completely optional. Clean code charts already carry an essay. If you add atmosphere locally, use just a few short accent cuts (<code>HyperFlow H3 Flash INT8</code>, 47s at 6 steps), played once with zero repetitive loops.</p>
+<p>Tools are replaceable, hardware doesn't need to be latest. Making videos isn't the moat—your ideas are.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

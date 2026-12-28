@@ -1,0 +1,17 @@
+{
+  "zh": {
+    "video": "QyZmRA3MobI",
+    "date": "2026-12-27",
+    "summary": "做视频不是我的独门绝技，思想才是。不挑电脑（MacBook Air 和本地 GPU 台式机我都完整出过片，全步骤均有 API 替代），拆解开源流水线 EssayVideoStudio 与「中文 6.4m / 英文 8.4m / 日语 10.3m」精准同步实战。"
+  },
+  "en": {
+    "video": "QyZmRA3MobI",
+    "date": "2026-12-27",
+    "summary": "Making videos isn't my edge—my thinking is. An open-source, reproducible late-2026 workflow tested on both a MacBook Air and a local GPU desktop, including 4 practical tricks to sync 6.4m Chinese, 8.4m English, and 10.3m Japanese onto one video."
+  },
+  "ja": {
+    "video": "QyZmRA3MobI",
+    "date": "2026-12-27",
+    "summary": "強みは動画制作ではなく思想そのもの。MacBook AirでもGPUデスクトップでもAPIだけでも再現できる公開パイプラインEssayVideoStudioと、中国語6.4分・英語8.4分・日本語10.3分を精密に同期する4つのコツをまとめました。"
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>不挑电脑、不拍假电影：任何人都能复刻的 AI 观点视频工作流 · 向磁场</title>
+  <meta name="description" content="做视频不是我的独门绝技，思想才是。不挑电脑（MacBook Air 和本地 GPU 台式机我都完整出过片，全步骤均有 API 替代），拆解开源流水线 EssayVideoStudio 与「中文 6.4m / 英文 8.4m / 日语 10.3m」精准同步实战。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="向磁场">
+  <meta property="og:title" content="不挑电脑、不拍假电影：任何人都能复刻的 AI 观点视频工作流">
+  <meta property="og:description" content="做视频不是我的独门绝技，思想才是。不挑电脑（MacBook Air 和本地 GPU 台式机我都完整出过片，全步骤均有 API 替代），拆解开源流水线 EssayVideoStudio 与「中文 6.4m / 英文 8.4m / 日语 10.3m」精准同步实战。">
+  <meta property="og:url" content="https://jacklxc.github.io/XiangciLi/blog/any-laptop-works-ai-essay-workflow/zh.html">
+  <meta property="og:image" content="https://jacklxc.github.io/XiangciLi/blog/any-laptop-works-ai-essay-workflow/zh.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/essays.css">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="ja" href="ja.html">
+  <script src="../../assets/js/blog-language.js" defer></script>
+  <script src="../../assets/js/essay-player.js" defer></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-61R23VLVD6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-61R23VLVD6');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-bar">
+      <a class="brand" href="../zh.html">向磁场</a>
+      <select id="blog-language" aria-label="博客语言" disabled>
+        <option value="zh-Hans" lang="zh-Hans" selected>中文</option>
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+      </select>
+    </div>
+  </header>
+  <main>
+    <article>
+      <a class="backlink" href="../zh.html">← 随笔</a>
+      <h1>不挑电脑、不拍假电影：任何人都能复刻的 AI 观点视频工作流</h1>
+      <p class="essay-date"><time datetime="2026-12-27">2026年12月27日</time></p>
+      <figure>
+        <a class="player" href="https://www.youtube.com/watch?v=QyZmRA3MobI" data-video="QyZmRA3MobI" aria-label="播放视频 · 不挑电脑、不拍假电影：任何人都能复刻的 AI 观点视频工作流">
+          <img src="zh.jpg" alt="" width="1280" height="720">
+          <span class="play-label">播放视频</span>
+        </a>
+        <figcaption>
+          <a href="https://www.youtube.com/@XC-field" rel="noreferrer">向磁场</a>
+          <a href="https://www.youtube.com/watch?v=QyZmRA3MobI" rel="noreferrer">在 YouTube 观看 ↗</a>
+        </figcaption>
+      </figure>
+      <div class="prose">
+<p>今天是 2026 年最后几天。网上大多数视频模型教程，都在教你怎么拍科幻短片、假电影。但我一直觉得，做视频不是我的独门绝技，思想才是。视频只是手段，帮你把观点干净、生动地表达出来。</p>
+<p>所以今天不晒硬件，我像写论文一样，把这套方法抽象出来。不管你用笔记本、纯云端 API，还是独显台式机，都能有样学样拿去用。先交一份诚实的阶段性报告：整套开源工具叫 <a href="https://github.com/jacklxc/EssayVideoStudio">EssayVideoStudio</a>，还在持续迭代。</p>
+<h2>一、通用四步法</h2>
+<p>整套方法其实非常朴素，就四步：</p>
+<ol>
+<li><strong>Agent 编排</strong>：跟大模型打磨观点，生成段落对齐的脚本；</li>
+<li><strong>声音与质检</strong>：用 TTS 合成或克隆配音，自动跑一遍语音识别，确保不吞字、不漏尾音；</li>
+<li><strong>代码信息图</strong>：用 Remotion 这类框架渲染动态图表，画面清爽、节奏可控，而且只吃 CPU；</li>
+<li><strong>按需点缀与封装</strong>：需要氛围感就加一两个短镜头，不需要就直接出片，最后自动出字幕和封面。</li>
+</ol>
+<p>老实交代我自己的搭配：整条流水线是 Antigravity CLI（<code>agy</code> agent）写的，本地模型辅助，备用还有 Hermes。你换成别的 Coding Agent，思路完全一样。</p>
+<h2>二、什么电脑都能做</h2>
+<p>大家最关心的电脑配置，结论很明确：什么电脑都行。我自己亲测过两套环境——一台 MacBook Air，和一台独显台式机，两套都完整出过成片。轻薄本可以跑小尺寸 Qwen 3 TTS，图表本来只吃 CPU，个别氛围镜头调 API 就行。</p>
+<p>至于我的台式机，只是一个本地化例子。顺手提一句：2025 年刚买卡时它只能跑 Gemma 3，32k 上下文下 27B Agent 基本不可用；到 2026 年底，同一张卡跑 Qwen 4 30B 已经轻松到 200 token/s。就算不折腾硬件，光是这一年模型和 API 的成熟，门槛就已经塌了。</p>
+<h2>三、让声音不枯燥（两条通用经验）</h2>
+<p>观点类视频要生动，第一关往往不是画面，而是声音。</p>
+<ul>
+<li><strong>录参考音别用 AirPods 这类蓝牙耳机</strong>：窄带压缩会带进电话味，直接用 iPhone 语音备忘录无损录就好。</li>
+<li><strong>别念绕口令或书面长句</strong>：录五到七秒有起伏的大白话，拆成 Hook 和 Explain 两档。同句中文实测，音高起伏从 58.2 Hz 抬到了 100.7 Hz，提升 73%。</li>
+</ul>
+<h2>四、中文 6.4 分钟、日语 10.3 分钟：多语言同步 4 技巧</h2>
+<p>我用中日英做例子，纯粹因为我会这三种语言，你换成任意语种思路完全一样。前两期我是分语言单独发的。同一篇十五个场景的稿子，按自然语速配音，结果中文只要 <strong>6.4 分钟</strong>，英文 <strong>8.4 分钟</strong>，日语居然要 <strong>10.3 分钟</strong>——信息密度差了将近六成。</p>
+<p>后来我摸索出四个直接能抄的同步技巧：</p>
+<ol>
+<li><strong>按场景分槽对齐</strong>：别整篇硬拼，误差不会滚雪球；</li>
+<li><strong>先压译文 → 再微调语速（≤1.5×）→ 最后匀停顿</strong>：以母语一倍速做节奏锚点，剩余空白匀到句子之间，绝不在结尾留冷场；</li>
+<li><strong>共用一份极简画面</strong>：图表上只放不超过四个词的英文短标签加短副标，完整句子交给各语言独立字幕；</li>
+<li><strong>帧级对齐封装</strong>：所有音轨补齐裁齐到 0.1 秒以内，上传时只传一份主语言视频，再单独挂其他语言音轨和字幕。</li>
+</ol>
+<h2>五、纯器乐 BGM 与可选视频镜头</h2>
+<p><strong>背景音乐</strong>的硬要求只有一个：必须是纯器乐。有些开源音乐模型（比如 YuE2）哪怕不填歌词也会自己哼唱出声，没法配旁白。所以我改用纯器乐长曲（<code>ACE-Music-V1-Flash</code>，84 BPM，6.8 分钟），说话时用 sidechain ducking 自动退到后面（<code>-15 dB</code> / <code>-14 LUFS</code>）。没有显卡直接用免版权器乐库或音乐 API 就行。</p>
+<p><strong>动态视频生成镜头</strong>完全是可选的。纯代码图表节奏已经很扎实；如果刚好有独显想加点氛围，只切少量点缀镜头（我用 <code>HyperFlow H3 Flash INT8</code>，6 步 47s），播一次就切，绝不反复循环同一段。</p>
+<p>这就是一份 2026 年底的阶段性报告，<a href="https://github.com/jacklxc/EssayVideoStudio">EssayVideoStudio</a> 流水线会跟着模型持续迭代。工具随时可以换，电脑也不必追最新。做视频不是独门绝技，你真正想表达的思想才是。</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
